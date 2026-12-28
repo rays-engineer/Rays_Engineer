@@ -15,7 +15,7 @@ without a section for its version.
 
 ## [Unreleased]
 
-## [0.1.0] – 2026-12-22
+## [1.0.0] – 2027-01-01
 
 First open-source version.
 
