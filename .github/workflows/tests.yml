@@ -27,7 +27,7 @@ jobs:
           cache: npm
           cache-dependency-path: Rays_Engineer.Desktop/package-lock.json
 
-      # postinstall rebuilds native modules (better-sqlite3) for Electron on win32.
+      # postinstall downloads Electron; the native modules come prebuilt.
       - name: Install
         run: npm ci
       - name: Lint

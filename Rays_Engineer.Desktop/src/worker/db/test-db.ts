@@ -1,6 +1,5 @@
 /**
- * Tests only: the index schema on Node's built-in SQLite. better-sqlite3 in node_modules is built
- * for Electron and does not load under plain Node (vitest), so this wraps `node:sqlite` in the few
+ * Tests only: the index schema on Node's built-in SQLite: wraps `node:sqlite` in the few
  * better-sqlite3 calls the db code uses (prepare / exec / transaction / pragma / close).
  */
 import { DatabaseSync } from 'node:sqlite'

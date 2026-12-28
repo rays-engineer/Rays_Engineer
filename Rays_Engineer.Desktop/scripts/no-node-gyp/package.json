@@ -1,0 +1,10 @@
+{
+  "name": "node-gyp",
+  "version": "0.0.0",
+  "description": "Local stand-in that compiles nothing, see index.js",
+  "license": "GPL-3.0-only",
+  "private": true,
+  "bin": {
+    "node-gyp": "index.js"
+  }
+}

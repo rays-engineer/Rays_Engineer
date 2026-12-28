@@ -22,7 +22,7 @@ rules for contributions and content: `CONTRIBUTING.md`. The root `README.md` sta
 
 ```bash
 cd Rays_Engineer.Desktop
-npm install                 # postinstall fetches the Electron build of better-sqlite3
+npm install                 # postinstall downloads Electron; native modules are Node-API prebuilds, nothing is compiled
 npm run dev                 # app with hot reload
 npm run build               # typecheck (node + web) + production build into out/
 npm test                    # vitest unit tests
@@ -95,7 +95,7 @@ never add personal data (names in fixtures), data collection, ads or donation li
 - LMU result logs (`UserData\Log\Results\*.xml`, docs/SCHEMA.md › Result logs): `src/worker/results/`
   (parser, `indexer.ts` next to the telemetry folder, `store.ts` matches them to telemetry sessions by track +
   type + time — the log's `et` is the telemetry clock; replays by file time). Career: `pages/CareerPage.tsx`.
-  SQLite tests use `src/worker/db/test-db.ts` (node:sqlite; better-sqlite3 is built for Electron).
+  SQLite tests use `src/worker/db/test-db.ts` (node:sqlite).
 - Exchange formats `.rses` / `.rlap`: `src/shared/package.ts`, `src/worker/packages.ts`.
 - Claude integration (`docs/CLAUDE_INTEGRATION.md`): `src/mcp/` is a hand-written MCP stdio server
   (no SDK, no network) over the same index and analysis code; findings come from

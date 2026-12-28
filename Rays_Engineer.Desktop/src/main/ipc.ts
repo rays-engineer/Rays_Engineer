@@ -133,9 +133,9 @@ export function registerIpc(worker: WorkerHost): void {
         return claudeStatus(paths, launch())
     })
 
-    handle('clipboard:write-text', (_event, text) => {
+    handle('clipboard:write-text', async (_event, text) => {
         if (typeof text !== 'string' || text.length > 10_000) throw new Error('Invalid text')
-        clipboard.writeText(text)
+        await clipboard.writeText(text)
     })
 
     handle('shell:open-link', (_event, link) => openExternalLink(link))
