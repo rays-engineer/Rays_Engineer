@@ -1,0 +1,61 @@
+RAYS ENGINEER - LICENSE AND NOTICES
+
+Copyright (C) 2026 Rays Engineer contributors
+
+1. LICENSE: FREE SOFTWARE
+
+Rays Engineer is free software: you can redistribute it and/or modify it under the
+terms of the GNU General Public License, version 3, as published by the Free
+Software Foundation. The full license is in LICENSE.txt in the installation folder
+and at https://www.gnu.org/licenses/gpl-3.0.html. You do not have to accept the
+license to use the program; it applies when you copy, change or share it.
+
+The source code is at https://github.com/rays-engineer/Rays_Engineer
+
+2. NO WARRANTY
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See sections 15 to 17 of the license for the disclaimer of
+warranty and the limitation of liability. Rights you have under mandatory law are
+not affected. Telemetry formats of the supported games may change at any time and
+parts of the program may stop working. Keep backups of data you care about.
+
+3. THIRD-PARTY GAMES AND TRADEMARKS
+
+Rays Engineer is an independent tool. It is not affiliated with, endorsed,
+sponsored or approved by the makers or publishers of the games it works with,
+including Studio 397, Motorsport Games, the Automobile Club de l'Ouest, Kunos
+Simulazioni or 505 Games.
+
+Le Mans Ultimate, Assetto Corsa, Assetto Corsa Competizione, Assetto Corsa Rally
+and all other game, product and company names are trademarks or registered
+trademarks of their respective owners and are used only to say which games the
+program works with. Claude is a trademark of Anthropic.
+
+The program reads only data the games themselves provide on your PC (recordings and
+result logs the game writes, shared memory, a local game API). It does not contain
+content of these games. You are responsible for using the games in line with their
+own terms.
+
+4. PRIVACY
+
+The program works offline. It does not collect, track or send any personal data or
+telemetry to its authors or anyone else; it blocks outgoing network requests.
+Everything it records or imports stays in files on your PC. Recordings and exported
+files can contain your driver name: keep that in mind when you share them.
+
+Optional features you can switch on yourself:
+- LMU connection: talks only to Le Mans Ultimate's own local API on this PC
+  (localhost).
+- Claude integration: lets the Claude app on your PC read your laps through a local
+  connection. What Claude does with that data is governed by your own agreement
+  with Anthropic.
+- The link for bug reports opens GitHub in your web browser; GitHub has its own
+  terms and privacy policy.
+
+5. THIRD-PARTY SOFTWARE
+
+The program includes other open-source components. Their licenses are in
+THIRD_PARTY_LICENSES.txt in the installation folder and in the app under
+Settings > About > Licenses.

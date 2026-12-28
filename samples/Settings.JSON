@@ -1,0 +1,12 @@
+{
+  "DRIVER": {
+    "Nationality": "",
+    "Player Name": "Test Driver",
+    "Player Nick": "Test Driver"
+  },
+  "Game Options": {
+    "Automatically Record Telemetry": true,
+    "Automatically Record Telemetry#": "Enables automatic recording (made-up description, as LMU writes one per option)",
+    "Some Other Option": 1
+  }
+}

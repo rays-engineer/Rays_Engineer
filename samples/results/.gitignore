@@ -1,0 +1,8 @@
+# LMU result logs: only the test fixtures are committed (src/worker/results/*.test.ts).
+*.xml
+*.ini
+!2026_04_10_20_58_08-04R1.xml
+!2026_05_09_21_15_13-25R1.xml
+!2026_06_19_17_24_16-10R1.xml
+!2026_09_29_18_03_37-94P1.xml
+!2026_09_29_18_13_49-61Q1.xml

@@ -1,0 +1,3 @@
+# LMU writes Settings.JSON with CRLF line endings; lmu-settings.test.ts checks a byte-identical round trip of the
+# real file, so it must be CRLF on every checkout (Linux CI and containers included), whatever core.autocrlf says.
+samples/Settings.JSON text eol=crlf

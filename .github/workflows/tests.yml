@@ -1,0 +1,48 @@
+name: Tests
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+        working-directory: Rays_Engineer.Desktop
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: Rays_Engineer.Desktop/package-lock.json
+
+      # postinstall rebuilds native modules (better-sqlite3) for Electron on win32.
+      - name: Install
+        run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Unit tests
+        run: npm test
+      - name: Build
+        run: npm run build
+      - name: Package installer
+        run: npx electron-builder --win --x64 --publish never
+      - name: Smoke test
+        run: node scripts/smoke-test.cjs "release/win-unpacked/Rays Engineer.exe"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rays-engineer-setup
+          path: Rays_Engineer.Desktop/release/*.exe
+          retention-days: 7

@@ -1,0 +1,45 @@
+name: Bug report
+description: Something does not work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Everything you post here is public. Recordings, logs and screenshots can contain your driver name,
+        folder names and the names of other players: remove them first.
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      description: Settings › About
+    validations:
+      required: true
+  - type: dropdown
+    id: game
+    attributes:
+      label: Game
+      options:
+        - Le Mans Ultimate
+        - Assetto Corsa
+        - Assetto Corsa Competizione
+        - Assetto Corsa Rally
+        - Not game-specific
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else
+      description: Track, car, screenshots, error text
