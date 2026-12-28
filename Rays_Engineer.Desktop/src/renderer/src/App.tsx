@@ -19,7 +19,7 @@ export default function App() {
     if (phase === 'loading') return null
     if (phase === 'pick') return <GamePickerPage />
     return (
-        <HashRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <HashRouter>
             <Routes>
                 <Route path="/" element={<AppLayout />}>
                     <Route index element={<Navigate to="/sessions" replace />} />

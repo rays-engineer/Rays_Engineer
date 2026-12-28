@@ -24,9 +24,11 @@ The Windows installer is built and smoke-tested by `.github/workflows/tests.yml`
 and `.github/workflows/release.yml` (releases). Building it on Linux needs wine + wine32
 **and** produces Linux native modules, so only use CI-built installers for real installs.
 
-Native modules: `better-sqlite3` is pinned to 12.x because 13.x ships no Electron 38
-prebuilds; `postinstall` (`electron-builder install-app-deps`) fetches the Electron build.
-`@duckdb/node-api` uses Node-API and needs no rebuild.
+Native modules: `better-sqlite3` (13+), `@duckdb/node-api` and `koffi` ship Node-API prebuilds that
+work in any Electron version, so nothing is compiled; `scripts/no-node-gyp` replaces node-gyp for that
+reason. `postinstall` downloads Electron itself (its npm package no longer does).
+The `overrides` in `package.json` lift vulnerable packages that `electron-builder` 26 still asks for;
+remove them when updating to a version that no longer needs them.
 
 ## Build, test and debug on Windows
 
@@ -37,7 +39,7 @@ the native modules come prebuilt.
 git clone https://github.com/rays-engineer/Rays_Engineer.git
 cd Rays_Engineer
 cd Rays_Engineer.Desktop
-npm install          # also downloads the Electron build of better-sqlite3
+npm install          # also downloads Electron
 npm run dev          # starts the app with hot reload
 ```
 

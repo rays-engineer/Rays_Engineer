@@ -5,9 +5,9 @@
  * bundled renderer (or the local dev server during `npm run dev`) is cancelled.
  * The one way out is openExternalLink: a fixed list of pages, opened in the user's browser.
  */
-import { app, net, protocol, session, shell, type Session } from 'electron'
-import { join, normalize, sep } from 'node:path'
-import { pathToFileURL } from 'node:url'
+import { app, protocol, session, shell, type Session } from 'electron'
+import { readFile } from 'node:fs/promises'
+import { extname, join, normalize, sep } from 'node:path'
 import { EXTERNAL_LINKS, type ExternalLink } from '../shared/ipc'
 
 export const APP_SCHEME = 'app'
@@ -47,7 +47,25 @@ export function registerPrivilegedSchemes(): void {
     ])
 }
 
-/** Serves the built renderer from out/renderer under app://rays/. */
+/** Content types of the files in out/renderer (required: the responses are sent with nosniff). */
+const MIME_TYPES: Record<string, string> = {
+    '.html': 'text/html; charset=utf-8',
+    '.js': 'text/javascript; charset=utf-8',
+    '.css': 'text/css; charset=utf-8',
+    '.json': 'application/json; charset=utf-8',
+    '.svg': 'image/svg+xml',
+    '.png': 'image/png',
+    '.jpg': 'image/jpeg',
+    '.webp': 'image/webp',
+    '.woff': 'font/woff',
+    '.woff2': 'font/woff2',
+}
+
+/**
+ * Serves the built renderer from out/renderer under app://rays/.
+ * Reads with fs, not net.fetch(file://): newer Electron versions send that request through
+ * webRequest too, where the network kill-switch blocks file: URLs (and should keep doing so).
+ */
 export function registerAppProtocol(rendererDir: string): void {
     const root = normalize(rendererDir)
     protocol.handle(APP_SCHEME, async request => {
@@ -59,11 +77,15 @@ export function registerAppProtocol(rendererDir: string): void {
         if (filePath !== root && !filePath.startsWith(root + sep))
             return new Response('Forbidden', { status: 403 })
 
-        const file = await net.fetch(pathToFileURL(filePath).toString())
-        const headers = new Headers(file.headers)
-        headers.set('Content-Security-Policy', PROD_CSP)
-        headers.set('X-Content-Type-Options', 'nosniff')
-        return new Response(file.body, { status: file.status, headers })
+        let body: Uint8Array<ArrayBuffer>
+        try { body = new Uint8Array(await readFile(filePath)) } catch { return new Response('Not found', { status: 404 }) }
+        return new Response(body, {
+            headers: {
+                'Content-Type': MIME_TYPES[extname(filePath).toLowerCase()] ?? 'application/octet-stream',
+                'Content-Security-Policy': PROD_CSP,
+                'X-Content-Type-Options': 'nosniff',
+            },
+        })
     })
 }
 

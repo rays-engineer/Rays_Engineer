@@ -6,8 +6,12 @@ directories:
 files:
   - out/**
   - package.json
-# Native modules (better-sqlite3, @duckdb/node-api) must live outside the asar
-# archive once they are added in later phases.
+  # better-sqlite3 brings its binaries for every platform; the app ships for Windows x64 only.
+  - '!node_modules/better-sqlite3/prebuilds/!(win32-x64.node)'
+# All native modules (better-sqlite3, @duckdb/node-api, koffi) come as Node-API prebuilds that
+# work in every Electron version, so nothing is compiled.
+npmRebuild: false
+# Native modules must live outside the asar archive.
 asarUnpack:
   - '**/*.node'
 # Into the app's resources folder: the GPL, the notices and every shipped package's license text
