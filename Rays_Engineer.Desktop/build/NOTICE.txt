@@ -51,8 +51,8 @@ Optional features you can switch on yourself:
 - Claude integration: lets the Claude app on your PC read your laps through a local
   connection. What Claude does with that data is governed by your own agreement
   with Anthropic.
-- The link for bug reports opens GitHub in your web browser; GitHub has its own
-  terms and privacy policy.
+- The links for bug reports and the community open GitHub and Discord in your web
+  browser; both have their own terms and privacy policies.
 
 5. THIRD-PARTY SOFTWARE
 

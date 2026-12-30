@@ -43,6 +43,7 @@ export interface ClaudeStatus {
  */
 export const EXTERNAL_LINKS = {
     issues: "https://github.com/rays-engineer/Rays_Engineer/issues",
+    discord: "https://discord.gg/J68sD3CMHb",
 } as const;
 
 export type ExternalLink = keyof typeof EXTERNAL_LINKS;

@@ -28,3 +28,4 @@ First open-source version.
 - Export and import of sessions (`.rses`) and single laps (`.rlap`).
 - **Voice feedback** after a lap or rally stage, German or English, offline.
 - **Claude integration**: Claude Desktop or Claude Code on the same PC can analyse your laps (Settings › Claude).
+- Links to the Discord community and the bug tracker (Settings › About).

@@ -4,7 +4,7 @@ import type { FeedbackSettings, FeedbackVerbosity } from '@shared/feedback'
 import type { AppInfo, ClaudeDesktopConfig, ClaudeStatus, WorkerStatus } from '@shared/ipc'
 import type { FolderCandidate, IndexStatus } from '@shared/types'
 import clsx from 'clsx'
-import { Bug, Check, Copy, FolderOpen, RefreshCw, Volume2 } from 'lucide-react'
+import { Bug, Check, Copy, FolderOpen, MessageCircle, RefreshCw, Volume2 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { GameBadge } from '../components/Brand'
 import RawCapture from '../components/RawCapture'
@@ -538,7 +538,8 @@ function AboutSection() {
             ) : <p className="text-sm text-fg-subtle">Loading…</p>}
             <div className="flex flex-wrap items-center gap-2">
                 <button className="btn-ghost" onClick={() => void window.api.shell.openLink('issues')}><Bug size={15} /> Report a bug (GitHub)</button>
-                <span className="text-xs text-fg-subtle">Opens in your browser</span>
+                <button className="btn-ghost" onClick={() => void window.api.shell.openLink('discord')}><MessageCircle size={15} /> Community (Discord)</button>
+                <span className="text-xs text-fg-subtle">Open in your browser</span>
             </div>
         </Section>
     )
