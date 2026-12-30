@@ -8,7 +8,8 @@ every outgoing request.
 - **Download:** [Releases](https://github.com/rays-engineer/Rays_Engineer/releases) (Windows 10/11, 64-bit).
   The installer is not code-signed, so SmartScreen warns: **More info → Run anyway**.
 - **How to use it, with screenshots:** [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md)
-- **Bugs, ideas and questions:** [Issues](https://github.com/rays-engineer/Rays_Engineer/issues)
+- **Questions, feedback, sharing laps:** [Discord](https://discord.gg/J68sD3CMHb)
+- **Bugs and feature requests:** [Issues](https://github.com/rays-engineer/Rays_Engineer/issues)
 
 This is a hobby project, made in spare time: no guaranteed support, answers can take a while.
 

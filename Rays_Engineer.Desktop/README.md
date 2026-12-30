@@ -101,7 +101,7 @@ npm run dev          # starts the app with hot reload
 - Permissions denied, new windows denied, navigation outside the app blocked,
   spellchecker disabled (it would download dictionaries).
 - Every IPC handler validates the sender frame URL.
-- The only links out (Settings › About: GitHub issues) open in the user's browser via
+- The only links out (Settings › About: GitHub issues, Discord) open in the user's browser via
   `shell.openExternal`; the renderer passes a key of `EXTERNAL_LINKS`, never a URL.
 
 ## Data path
